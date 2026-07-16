@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, Leaf } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/lib/site-config";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -29,11 +31,18 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
       <nav className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2 text-primary transition-colors hover:opacity-90">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <Leaf className="h-5 w-5" />
+        <Link href="/" className="flex items-center gap-2 text-primary transition-colors hover:opacity-90" aria-label={`${siteConfig.name} home`}>
+          <div className="relative h-9 w-9 overflow-hidden rounded-full bg-primary/10 p-1">
+            <Image
+              src={siteConfig.logo}
+              alt={siteConfig.name}
+              fill
+              className="object-contain"
+              sizes="36px"
+              priority
+            />
           </div>
-          <span className="font-heading text-lg font-semibold tracking-tight">GCI</span>
+          <span className="font-heading text-lg font-semibold tracking-tight">{siteConfig.acronym}</span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -75,11 +84,18 @@ export function Navbar() {
             <SheetContent side="right" className="w-72">
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between py-4">
-                  <Link href="/" className="flex items-center gap-2 text-primary" onClick={() => setOpen(false)}>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                      <Leaf className="h-4 w-4" />
+                  <Link href="/" className="flex items-center gap-2 text-primary" onClick={() => setOpen(false)} aria-label={`${siteConfig.name} home`}>
+                    <div className="relative h-8 w-8 overflow-hidden rounded-full bg-primary/10 p-1">
+                      <Image
+                        src={siteConfig.logo}
+                        alt={siteConfig.name}
+                        fill
+                        className="object-contain"
+                        sizes="32px"
+                        priority
+                      />
                     </div>
-                    <span className="font-heading text-lg font-semibold">GCI</span>
+                    <span className="font-heading text-lg font-semibold">{siteConfig.acronym}</span>
                   </Link>
                 </div>
                 <div className="flex flex-1 flex-col gap-1 py-4">

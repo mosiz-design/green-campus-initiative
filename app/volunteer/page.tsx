@@ -38,7 +38,7 @@ export default function VolunteerPage() {
       <Hero
         title="Volunteer With Us"
         description="Join thousands of young people creating greener campuses and a more sustainable Africa."
-        image="https://images.unsplash.com/photo-1559027615-cd462e2f4b1b?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/9324333/pexels-photo-9324333.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 

@@ -38,7 +38,7 @@ export default function DonatePage() {
       <Hero
         title="Support Our Mission"
         description="Your donation fuels youth-led environmental action, green campuses, and climate education across Africa."
-        image="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/8543586/pexels-photo-8543586.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 

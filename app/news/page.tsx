@@ -1,6 +1,6 @@
 import { Hero } from "@/components/hero";
 import { SectionHeader } from "@/components/section-header";
-import { NewsCard } from "@/components/news-card";
+import { NewsList } from "@/components/news-list";
 import { news } from "@/lib/data";
 
 export const metadata = {
@@ -14,7 +14,7 @@ export default function NewsPage() {
       <Hero
         title="News & Updates"
         description="Stories, announcements, and highlights from our network of green campuses."
-        image="https://images.unsplash.com/photo-1461301214746-1e790926d323?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/17893014/pexels-photo-17893014.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 
@@ -24,11 +24,7 @@ export default function NewsPage() {
             title="Latest from GCI"
             description="Stay informed about our programs, partnerships, and impact across Africa."
           />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {news.map((item, i) => (
-              <NewsCard key={item.id} item={item} index={i} />
-            ))}
-          </div>
+          <NewsList items={news} pageSize={6} />
         </div>
       </section>
     </>

@@ -13,7 +13,7 @@ export default function GalleryPage() {
       <Hero
         title="Gallery"
         description="Moments from our campus activities, campaigns, tree plantings, clean-ups, and conferences."
-        image="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/36713460/pexels-photo-36713460.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 

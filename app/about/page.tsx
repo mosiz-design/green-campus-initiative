@@ -7,13 +7,19 @@ import { coreValues, objectives, leaders, faqs } from "@/lib/data";
 import Image from "next/image";
 import { Target, Eye, Compass } from "lucide-react";
 
+export const metadata = {
+  title: "About",
+  description:
+    "Learn about the Green Campus Initiative vision, mission, core values, leadership, and history.",
+};
+
 export default function AboutPage() {
   return (
     <>
       <Hero
         title="About Green Campus Initiative"
         description="We are a youth-led environmental sustainability platform creating a network of environmentally conscious students, institutions, and young professionals across Africa."
-        image="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/35704910/pexels-photo-35704910.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 
@@ -115,9 +121,9 @@ export default function AboutPage() {
             title="Leadership"
             description="Meet the dedicated team steering the Green Campus Initiative."
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {leaders.map((leader, i) => (
-              <AnimatedSection key={leader.name} delay={i * 0.1}>
+              <AnimatedSection key={leader.id} delay={i * 0.1}>
                 <div className="overflow-hidden rounded-2xl border border-border bg-card text-center shadow-sm transition-shadow hover:shadow-lg">
                   <div className="relative mx-auto mt-6 h-32 w-32 overflow-hidden rounded-full border-4 border-primary/10">
                     <Image

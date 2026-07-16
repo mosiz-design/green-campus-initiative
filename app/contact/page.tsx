@@ -12,11 +12,10 @@ export const metadata = {
 };
 
 const socials = [
-  { platform: "twitter" as const, href: siteConfig.socials.twitter, label: "Twitter" },
   { platform: "facebook" as const, href: siteConfig.socials.facebook, label: "Facebook" },
   { platform: "instagram" as const, href: siteConfig.socials.instagram, label: "Instagram" },
   { platform: "linkedin" as const, href: siteConfig.socials.linkedin, label: "LinkedIn" },
-  { platform: "youtube" as const, href: siteConfig.socials.youtube, label: "YouTube" },
+  { platform: "email" as const, href: `mailto:${siteConfig.email}`, label: "Email" },
 ];
 
 export default function ContactPage() {
@@ -25,7 +24,7 @@ export default function ContactPage() {
       <Hero
         title="Contact Us"
         description="Have a question, idea, or partnership proposal? We would love to hear from you."
-        image="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/17893014/pexels-photo-17893014.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 
@@ -50,10 +49,12 @@ export default function ContactPage() {
                       <Mail className="h-5 w-5 text-primary" />
                       <a href={`mailto:${siteConfig.email}`} className="hover:text-primary">{siteConfig.email}</a>
                     </li>
-                    <li className="flex items-center gap-3">
-                      <Phone className="h-5 w-5 text-primary" />
-                      <a href={`tel:${siteConfig.phone}`} className="hover:text-primary">{siteConfig.phone}</a>
-                    </li>
+                    {siteConfig.phone && (
+                      <li className="flex items-center gap-3">
+                        <Phone className="h-5 w-5 text-primary" />
+                        <a href={`tel:${siteConfig.phone}`} className="hover:text-primary">{siteConfig.phone}</a>
+                      </li>
+                    )}
                     <li className="flex items-start gap-3">
                       <MapPin className="mt-0.5 h-5 w-5 text-primary" />
                       {siteConfig.address}
@@ -68,8 +69,8 @@ export default function ContactPage() {
                       <a
                         key={social.label}
                         href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={social.platform === "email" ? undefined : "_blank"}
+                        rel={social.platform === "email" ? undefined : "noopener noreferrer"}
                         aria-label={social.label}
                         className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                       >
@@ -82,7 +83,7 @@ export default function ContactPage() {
                 <div className="overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
                   <iframe
                     title="Office location"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.016123456789!2d3.3956!3d6.5244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMzEnMjguMiJOIDPCsDIzJzQ0LjIiRQ!5e0!3m2!1sen!2sng!4v1600000000000!5m2!1sen!2sng"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.0!2d4.5270!3d7.5188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMzEnMDcuNiJOIDTCsDMxJzM3LjIiRQ!5e0!3m2!1sen!2sng!4v1600000000000!5m2!1sen!2sng"
                     width="100%"
                     height="300"
                     style={{ border: 0 }}

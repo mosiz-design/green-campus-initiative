@@ -27,7 +27,7 @@ export default function HomePage() {
         title="Building Greener Campuses, One Student at a Time"
         subtitle={siteConfig.tagline}
         description={siteConfig.description}
-        image="https://images.unsplash.com/photo-1461301214746-1e790926d323?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/35704910/pexels-photo-35704910.jpeg?auto=compress&cs=tinysrgb&w=1600"
         primaryCta={{ label: "Get Involved", href: "/volunteer/" }}
         secondaryCta={{ label: "Explore Programs", href: "/programs/" }}
         variant="home"
@@ -58,8 +58,8 @@ export default function HomePage() {
             <AnimatedSection delay={0.2} className="relative">
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl">
                 <Image
-                  src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
-                  alt="Students collaborating"
+                  src="https://images.pexels.com/photos/7683887/pexels-photo-7683887.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="African university students walking and talking on campus"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

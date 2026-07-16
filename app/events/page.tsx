@@ -8,6 +8,7 @@ import { events } from "@/lib/data";
 import { CalendarDays, MapPin, Mic2, ListOrdered } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format-date";
+import Link from "next/link";
 
 export const metadata = {
   title: "Events",
@@ -25,7 +26,7 @@ export default function EventsPage() {
       <Hero
         title="Events"
         description="Join us at summits, campaigns, workshops, and campus activities that turn awareness into action."
-        image="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/16629768/pexels-photo-16629768.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 
@@ -45,7 +46,9 @@ export default function EventsPage() {
                     <span className="flex items-center gap-1"><MapPin className="h-4 w-4 text-primary" /> {nextEvent.location}</span>
                   </div>
                   <p className="text-foreground/90">{nextEvent.description}</p>
-                  <Button className="rounded-full">Register for Event</Button>
+                  <Button asChild className="rounded-full">
+                    <Link href={`/events/${nextEvent.id}/`}>Register for Event</Link>
+                  </Button>
                 </div>
                 <div>
                   <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Countdown</p>

@@ -54,11 +54,11 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           <div className="mt-5 flex items-center gap-3">
             {event.isUpcoming ? (
               <Button asChild size="sm" className="rounded-full">
-                <Link href={`/events/#${event.id}`}>Register</Link>
+                <Link href={`/events/${event.id}/`}>Register</Link>
               </Button>
             ) : (
               <Button asChild variant="outline" size="sm" className="rounded-full">
-                <Link href={`/events/#${event.id}`}>View Recap</Link>
+                <Link href={`/events/${event.id}/`}>View Recap</Link>
               </Button>
             )}
           </div>

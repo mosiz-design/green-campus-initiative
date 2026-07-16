@@ -16,7 +16,7 @@ export default function ProgramsPage() {
       <Hero
         title="Our Programs"
         description="Discover the initiatives that equip students and institutions to lead environmental change across Africa."
-        image="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/35704910/pexels-photo-35704910.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 

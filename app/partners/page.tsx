@@ -39,7 +39,7 @@ export default function PartnersPage() {
       <Hero
         title="Our Partners"
         description="Collaboration is at the heart of everything we do. Join leading institutions and organizations committed to a greener Africa."
-        image="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80"
+        image="https://images.pexels.com/photos/32213304/pexels-photo-32213304.jpeg?auto=compress&cs=tinysrgb&w=1600"
         variant="page"
       />
 
@@ -83,8 +83,8 @@ export default function PartnersPage() {
         description="Join a growing network of institutions and organizations building sustainable campuses across Africa."
         primaryLabel="Contact Us"
         primaryHref="/contact/"
-        secondaryLabel="Download Brochure"
-        secondaryHref="#"
+        secondaryLabel="Learn More"
+        secondaryHref="/about/"
       />
     </>
   );

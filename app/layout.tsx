@@ -4,6 +4,9 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { Chatbot } from "@/components/chatbot";
+import { SchemaOrg } from "@/components/schema-org";
+import { siteConfig } from "@/lib/site-config";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,12 +22,12 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: "Green Campus Initiative | Empowering Youth for a Sustainable Africa",
     template: "%s | Green Campus Initiative",
   },
-  description:
-    "Green Campus Initiative (GCI) is a youth-led sustainability platform promoting environmental consciousness, climate action, and green innovation across tertiary institutions in Africa.",
+  description: siteConfig.description,
   keywords: [
     "Green Campus Initiative",
     "GCI",
@@ -34,20 +37,30 @@ export const metadata: Metadata = {
     "youth leadership",
     "green campuses",
     "Africa",
+    "Nigeria",
+    "Obafemi Awolowo University",
   ],
-  authors: [{ name: "Green Campus Initiative" }],
+  authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: "Green Campus Initiative",
-    description:
-      "Empowering youth-led environmental sustainability across African tertiary institutions.",
+    title: siteConfig.name,
+    description: siteConfig.description,
     type: "website",
     locale: "en_US",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Green Campus Initiative",
-    description:
-      "Youth-led environmental sustainability across African tertiary institutions.",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+  },
+  alternates: {
+    canonical: "/",
+  },
+  manifest: "/manifest.json",
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -68,6 +81,8 @@ export default function RootLayout({
             <Footer />
           </div>
         </Providers>
+        <Chatbot />
+        <SchemaOrg />
       </body>
     </html>
   );
